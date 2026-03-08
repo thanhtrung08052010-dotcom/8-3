@@ -1,0 +1,346 @@
+html, body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: hsl(295, 100%, 87%);
+  overflow: hidden;
+  font-family: monospace;
+}
+
+#wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  inset:0;
+  z-index: 1;
+}
+
+#overlay{
+  position: fixed;
+  inset:0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.A {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.3;
+  pointer-events: none;
+  will-change: transform, color;
+}
+
+.A span {
+  display: block;
+}
+
+.A {
+  transform: scale(var(--A-scale, 1));
+}
+
+#heart{
+  margin:auto;
+  margin-top: 50vh;
+  height:100px;
+  width:100px;
+  position:fixed;
+  background-color: hsl(350, 100%, 78%);
+  transform: rotate(-45deg);
+  border-radius: 10px;
+  transition: 0.3s;
+  transition:
+    width 0.6s ease,
+    height 0.6s ease,
+    border-radius 0.6s ease,
+    transform 0.6s ease;
+  inset: 0;
+  z-index: 3;
+  pointer-events: auto;
+  animation: bounce 2.2s infinite ease-in-out;
+}
+
+@media (max-width: 768px) {
+  #heart{
+    margin-top:25vh;
+  }
+}
+
+#heart::before,
+#heart::after{
+  content: "";
+  height: 100px;
+  width: 100px;
+  background-color: hsl(350, 100%, 78%);
+  border-radius: 50%;
+  position: absolute;
+}
+#heart::before{
+  top:-50px;
+  left: 0;
+}
+#heart::after{
+  left: 50px;
+  top:0;
+}
+#heart,
+#heart::before,
+#heart::after{
+  background-color: hsl(350, 100%, 78%);
+  transition: 0.3s;
+}
+#heart:hover,
+#heart:hover::before,
+#heart:hover::after{
+  background-color: hsl(350, 100%, 87%);
+}
+@keyframes bounce{
+  0% {
+    transform: rotate(-45deg) scale(1);
+    box-shadow: none;
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.1);
+    filter: drop-shadow(0 0 20px hsl(330, 100%, 78%));
+  }
+  100% {
+    transform: rotate(-45deg) scale(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes bounce2{
+  0% {transform: scale(1);}
+  50% {transform: scale(1.02);}
+  100% {transform: scale(1);}
+}
+
+#toggle{
+  display: none;
+}
+#toggle:checked + #heart:hover{
+  cursor: default;
+  background-color: hsl(350, 100%, 86%);
+}
+#toggle:checked + #heart{
+  animation: bounce2 2.2s infinite ease-in-out;
+}
+#toggle:checked + #heart{
+  width: 285px;
+  height: 210px;
+  transform: rotate(0deg);
+  background-color: hsl(350, 100%, 87%);
+  border-radius: 20px;
+  display: grid;
+  grid-template-rows: 1fr 1fr 2fr;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 0;
+}
+#toggle:checked + #heart::before,
+#toggle:checked + #heart::after{
+  opacity: 0;
+  transform: scale(0.5);
+}
+#heart .content{
+  opacity: 0;
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+  transition-property: opacity, transform;
+  transition-timing-function: ease;
+  pointer-events: none;
+}
+
+#toggle:checked + #heart .content{
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+#pass{
+  color:white;
+  margin-left: 30px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: 'Open Sans';
+  color: #333;
+  border: 2px solid #ffaedd;
+  border-radius: 10px;
+  outline:none;
+  background-color: rgb(253, 185, 208);
+  transition: 0.25s;
+}
+#pass:hover{
+  color:white;
+  background-color: rgb(255, 157, 173);
+}
+#pass:focus{
+  color:white;
+  border-color: hsl(330, 94%, 81%);
+  box-shadow: 0 0 10px rgba(255,105,180,.4);
+  background-color: rgb(250, 173, 186);
+}
+#butt{
+  color: white;
+  margin-left: 115px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 10px;
+  background-color: rgb(255, 169, 198);
+  font-family: 'Open Sans';
+  transition: 0.25s;
+}
+#butt:hover{
+  background-color: rgb(253, 141, 160);
+  cursor: pointer;
+}
+#ttle{
+  color:white;
+  margin-top:30px;
+  margin-bottom: 30px;
+  margin-left: 80px;
+  font-size: 20px;
+  font-family: 'Sour Gummy';
+}
+#back{
+  margin-left:12px;
+  margin-top:7px;
+  border-radius: 50%;
+  border: none;
+  padding: 5px 5px;
+}
+#back:hover{
+  cursor: pointer;
+}
+.fa-solid_fa-rotate-left{
+  transform: scale(0.3);
+}
+
+.pic{
+  height:100px;
+  z-index: 10;
+  display: none;
+  transition: 0.3s;
+}
+
+@keyframes flowerReveal{
+  0%{
+    opacity:0;
+    transform: scale(var(--s)) rotate(var(--r));
+  }
+  100%{
+    opacity:1;
+    transform: scale(var(--s)) rotate(calc(var(--r) + 90deg));
+  }
+}
+
+.flower-show{
+  animation: flowerReveal 1s ease forwards;
+}
+
+@keyframes leafLeft{
+  0%{
+    opacity:0;
+    transform: translateX(-120px) scale(var(--s)) rotate(var(--r));
+  }
+  100%{
+    opacity:1;
+    transform: translateX(0) scale(var(--s)) rotate(var(--r));
+  }
+}
+
+@keyframes leafRight{
+  0%{
+    opacity:0;
+    transform: translateX(120px) scale(var(--s)) rotate(var(--r));
+  }
+  100%{
+    opacity:1;
+    transform: translateX(0) scale(var(--s)) rotate(var(--r));
+  }
+}
+
+.leaf-left{
+  animation: leafLeft 1s ease forwards;
+}
+
+.leaf-right{
+  animation: leafRight 1s ease forwards;
+}
+
+#blur{
+  position: fixed;
+  inset:0;
+  z-index: 2;
+  backdrop-filter: blur(0px);
+  background: rgba(255,255,255,0.05);
+}
+
+.material-icons{
+  transform: scale(2);
+  color: white;
+  opacity: 0;
+}
+
+#secret{
+  transform-origin: right;
+  transform: translate(130px, 50px);
+  animation: clickme 2s ease infinite;
+}
+
+@keyframes clickme {
+  0% {transform: scale(1) translate(130px, 50px)}
+  15% {transform: scale(0.8) translate(130px, 50px)}
+  25% {transform: scale(1.05) translate(130px, 50px)}
+  50% {transform: scale(0.8) translate(130px, 50px)}
+  75% {transform: scale(1.05) translate(130px, 50px)}
+  100% {transform: scale(1) translate(130px, 50px)}
+}
+
+#finale{
+  position: fixed;
+  inset: 0;
+  margin-top:20vh;
+  margin:auto;
+  z-index: 1;
+  background-color: white;
+  border-radius: 10px;
+  height: 350px;
+  width: 250px;
+
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#finale::before,
+#finale::after{
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background-image: url("img/rose.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  top:-20px;
+  left:-40px;
+}
+#finale::before{
+  top:300px;
+  left: 200px;
+}
+
+#finale.show{
+  opacity: 1;
+  transform: scale(1);
+}
+
+#yeu{
+  margin-top:120px;
+  margin-left:50px;
+  margin-right: 50px;
+  font-family: 'Open Sans';
+  color: rgb(252, 67, 98);
+}
